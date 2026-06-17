@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAA Cafe — Nicholls, Canberra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --espresso:  #1C0F07;
+      --roast:     #2E1A0E;
+      --amber:     #C8862A;
+      --amber-lt:  #E6A84A;
+      --cream:     #F7EFE3;
+      --ivory:     #FDFAF6;
+      --sage:      #7A8C6E;
+      --mist:      #E8E2D9;
+      --text-body: #3A2A1C;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ivory);
+      color: var(--text-body);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: transparent;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(28, 15, 7, 0.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--ivory);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--amber); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: rgba(253,250,246,0.85);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--amber-lt); }
+    .nav-cta {
+      background: var(--amber);
+      color: var(--espresso);
+      border: none;
+      padding: 10px 22px;
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-decoration: none;
+    }
+    .nav-cta:hover { background: var(--amber-lt); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--espresso);
+    }
+
+    /* Abstract coffee-ring background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: -5%;
+      width: 70vw;
+      height: 70vw;
+      border-radius: 50%;
+      border: 1px solid rgba(200,134,42,0.12);
+      animation: slow-spin 60s linear infinite;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      top: 5%;
+      right: 5%;
+      width: 55vw;
+      height: 55vw;
+      border-radius: 50%;
+      border: 1px solid rgba(200,134,42,0.07);
+      animation: slow-spin 80s linear infinite reverse;
+    }
+    .hero-ring-inner {
+      position: absolute;
+      top: 12%;
+      right: 12%;
+      width: 38vw;
+      height: 38vw;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, rgba(200,134,42,0.18) 0%, transparent 70%);
+      border: 1px solid rgba(200,134,42,0.15);
+      animation: slow-spin 100s linear infinite;
+    }
+    @keyframes slow-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Steam animation */
+    .steam-wrap {
+      position: absolute;
+      bottom: 18%;
+      right: 18%;
+      width: 160px;
+      height: 200px;
+    }
+    .steam-line {
+      position: absolute;
+      bottom: 0;
+      width: 3px;
+      border-radius: 10px;
+      background: linear-gradient(to top, rgba(200,134,42,0.6), transparent);
+      animation: steam-rise 3s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+    .steam-line:nth-child(1) { left: 30px; height: 80px; animation-delay: 0s; }
+    .steam-line:nth-child(2) { left: 70px; height: 110px; animation-delay: 0.8s; }
+    .steam-line:nth-child(3) { left: 110px; height: 70px; animation-delay: 1.5s; }
+    @keyframes steam-rise {
+      0%   { opacity: 0; transform: translateY(0) scaleX(1); }
+      30%  { opacity: 0.9; }
+      100% { opacity: 0; transform: translateY(-100px) scaleX(1.8); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      padding: 120px 48px 80px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--amber);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--amber);
+    }
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 7vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--ivory);
+      margin-bottom: 28px;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--amber);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(253,250,246,0.7);
+      max-width: 480px;
+      line-height: 1.75;
+      margin-bottom: 44px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--amber);
+      color: var(--espresso);
+      padding: 15px 34px;
+      border: none;
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--amber-lt); transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ivory);
+      padding: 14px 32px;
+      border: 1px solid rgba(253,250,246,0.35);
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+
+    .hero-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 52px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(253,250,246,0.1);
+    }
+    .badge-stars {
+      display: flex;
+      gap: 3px;
+    }
+    .badge-stars span {
+      width: 14px; height: 14px;
+      background: var(--amber);
+      clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+      display: block;
+    }
+    .badge-text { color: rgba(253,250,246,0.7); font-size: 0.9rem; }
+    .badge-text strong { color: var(--ivory); font-weight: 600; }
+
+    /* ── ABOUT ── */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 520px;
+    }
+    .about-visual {
+      background: var(--roast);
+      position: relative;
+      overflow: hidden;
+      min-height: 420px;
+    }
+    .about-visual-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Coffee cup illustration via SVG */
+    .about-visual-inner svg {
+      opacity: 0.9;
+    }
+    .about-copy {
+      background: var(--cream);
+      padding: 80px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--amber);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .section-eyebrow::before {
+      content: '';
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--amber);
+    }
+    .section-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--espresso);
+      margin-bottom: 24px;
+    }
+    .section-headline em {
+      font-style: italic;
+      color: var(--amber);
+    }
+    .about-copy p {
+      font-size: 1.05rem;
+      color: var(--text-body);
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+    .about-stats {
+      display: flex;
+      gap: 36px;
+      margin-top: 36px;
+      padding-top: 32px;
+      border-top: 1px solid var(--mist);
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--espresso);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--sage);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      margin-top: 4px;
+    }
+
+    /* ── MENU ── */
+    .menu-section {
+      background: var(--espresso);
+      padding: 100px 48px;
+    }
+    .menu-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .menu-header .section-eyebrow { justify-content: center; }
+    .menu-header .section-eyebrow::before { display: none; }
+    .menu-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      color: var(--ivory);
+      margin-bottom: 16px;
+    }
+    .menu-headline em { font-style: italic; color: var(--amber); }
+    .menu-sub {
+      font-size: 1rem;
+      color: rgba(253,250,246,0.55);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 48px;
+      border-bottom: 1px solid rgba(253,250,246,0.1);
+    }
+    .menu-tab {
+      padding: 14px 28px;
+      background: transparent;
+      border: none;
+      color: rgba(253,250,246,0.45);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.87rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .menu-tab.active, .menu-tab:hover {
+      color: var(--amber);
+      border-bottom-color: var(--amber);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1px;
+      max-width: 1100px;
+      margin: 0 auto;
+      background: rgba(253,250,246,0.05);
+    }
+    .menu-card {
+      background: var(--roast);
+      padding: 32px 28px;
+      transition: background 0.2s;
+    }
+    .menu-card:hover { background: #3a200f; }
+    .menu-card-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 10px;
+    }
+    .menu-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-bottom: 8px;
+    }
+    .menu-card-desc {
+      font-size: 0.88rem;
+      color: rgba(253,250,246,0.5);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .menu-card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--amber);
+    }
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+
+    /* ── HIGHLIGHTS ── */
+    .highlights {
+      background: var(--ivory);
+      padding: 100px 48px;
+    }
+    .highlights-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .highlight-card {
+      border: 1px solid var(--mist);
+      border-radius: 3px;
+      overflow: hidden;
+      background: var(--ivory);
+      transition: box-shadow 0.25s, transform 0.2s;
+    }
+    .highlight-card:hover {
+      box-shadow: 0 12px 40px rgba(28,15,7,0.1);
+      transform: translateY(-3px);
+    }
+    .highlight-img {
+      height: 220px;
+      background: var(--roast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .highlight-img svg { opacity: 0.85; }
+    .highlight-body { padding: 28px 24px; }
+    .highlight-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+    .highlight-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 8px;
+    }
+    .highlight-desc {
+      font-size: 0.9rem;
+      color: #6b5543;
+      line-height: 1.65;
+    }
+
+    /* ── REVIEWS ── */
+    .reviews {
+      background: var(--cream);
+      padding: 100px 48px;
+    }
+    .reviews-header { text-align: center; margin-bottom: 64px; }
+    .reviews-header .section-eyebrow { justify-content: center; }
+    .reviews-header .section-eyebrow::before { display: none; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto 56px;
+    }
+    .review-card {
+      background: var(--ivory);
+      border: 1px solid var(--mist);
+      border-radius: 3px;
+      padding: 36px 30px;
+    }
+    .review-stars { display: flex; gap: 4px; margin-bottom: 18px; }
+    .review-stars span {
+      width: 14px; height: 14px;
+      background: var(--amber);
+      clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+      display: block;
+    }
+    .review-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--espresso);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .review-author { display: flex; align-items: center; gap: 12px; }
+    .review-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--roast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--amber);
+      flex-shrink: 0;
+    }
+    .review-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--espresso);
+    }
+    .review-meta {
+      font-size: 0.8rem;
+      color: var(--sage);
+    }
+
+    /* Overall rating banner */
+    .rating-banner {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: var(--espresso);
+      padding: 40px 48px;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .rating-big {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 800;
+      color: var(--ivory);
+      line-height: 1;
+    }
+    .rating-big span { color: var(--amber); }
+    .rating-label {
+      color: rgba(253,250,246,0.55);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+    .rating-bars { flex: 1; max-width: 300px; }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .bar-label { font-size: 0.8rem; color: rgba(253,250,246,0.5); width: 8px; flex-shrink: 0; }
+    .bar-track {
+      flex: 1;
+      height: 4px;
+      background: rgba(253,250,246,0.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; background: var(--amber); border-radius: 2px; }
+    .rating-cta-text {
+      color: rgba(253,250,246,0.7);
+      font-size: 0.95rem;
+      max-width: 200px;
+      line-height: 1.6;
+    }
+
+    /* ── VISIT ── */
+    .visit {
+      background: var(--espresso);
+      padding: 100px 48px;
+    }
+    .visit-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .visit-info .section-eyebrow { color: var(--amber); }
+    .visit-info .section-headline { color: var(--ivory); }
+    .visit-info .section-headline em { color: var(--amber); }
+    .info-block { margin-bottom: 36px; }
+    .info-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 8px;
+    }
+    .info-value {
+      color: rgba(253,250,246,0.85);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+    .info-value a {
+      color: var(--amber);
+      text-decoration: none;
+    }
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 20px;
+      color: rgba(253,250,246,0.7);
+      font-size: 0.9rem;
+    }
+    .hours-day { font-weight: 500; color: rgba(253,250,246,0.5); }
+    .visit-map {
+      background: var(--roast);
+      border-radius: 3px;
+      overflow: hidden;
+      height: 420px;
+      position: relative;
+    }
+    .visit-map iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: sepia(30%) contrast(0.95);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #120a04;
+      padding: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      border-top: 1px solid rgba(253,250,246,0.05);
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--ivory);
+    }
+    .footer-logo span { color: var(--amber); }
+    .footer-copy {
+      font-size: 0.82rem;
+      color: rgba(253,250,246,0.3);
+    }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a {
+      font-size: 0.82rem;
+      color: rgba(253,250,246,0.35);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--amber); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero-content { padding: 100px 24px 60px; }
+      .about { grid-template-columns: 1fr; }
+      .about-visual { min-height: 260px; }
+      .about-copy { padding: 56px 32px; }
+      .menu-section, .highlights, .reviews, .visit { padding: 72px 24px; }
+      .highlights-grid, .reviews-grid { grid-template-columns: 1fr; }
+      .visit-inner { grid-template-columns: 1fr; gap: 40px; }
+      .visit-map { height: 280px; }
+      footer { padding: 32px 24px; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">LAA<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <a class="nav-cta" href="tel:0492361043">Call to Order</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-ring-inner"></div>
+  </div>
+  <div class="steam-wrap">
+    <div class="steam-line"></div>
+    <div class="steam-line"></div>
+    <div class="steam-line"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Nicholls Village Centre · Canberra</div>
+    <h1 class="hero-headline">Where <em>every<br>cup</em> tells<br>a story.</h1>
+    <p class="hero-sub">Your neighbourhood café in Nicholls — freshly brewed coffee, hearty food, and the kind of welcome that keeps you coming back.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#menu">View Our Menu</a>
+      <a class="btn-ghost" href="#visit">Find Us</a>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-stars">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p class="badge-text"><strong>4.7 stars</strong> · Rated by 74 happy locals</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="about-visual-inner">
+      <!-- Illustrated coffee cup SVG -->
+      <svg width="260" height="300" viewBox="0 0 260 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Saucer -->
+        <ellipse cx="130" cy="235" rx="90" ry="18" fill="#3a200f"/>
+        <ellipse cx="130" cy="232" rx="80" ry="14" fill="#4a2a12"/>
+        <!-- Cup body -->
+        <path d="M65 160 Q60 240 130 245 Q200 240 195 160 Z" fill="#3a200f"/>
+        <path d="M68 162 Q63 238 130 242 Q197 238 192 162" stroke="#C8862A" stroke-width="1.5" fill="none" opacity="0.3"/>
+        <!-- Cup rim -->
+        <ellipse cx="130" cy="160" rx="65" ry="12" fill="#4a2a12"/>
+        <ellipse cx="130" cy="158" rx="62" ry="10" fill="#3a200f"/>
+        <!-- Coffee surface -->
+        <ellipse cx="130" cy="158" rx="55" ry="8.5" fill="#1C0F07"/>
+        <ellipse cx="118" cy="156" rx="22" ry="5" fill="#2e1608" opacity="0.7"/>
+        <!-- Latte art heart -->
+        <path d="M115 156 Q117 152 122 155 Q127 158 130 155 Q135 151 138 155 Q142 160 130 165 Q118 160 115 156 Z" fill="rgba(200,134,42,0.45)"/>
+        <!-- Handle -->
+        <path d="M195 185 Q230 185 230 210 Q230 235 195 235" stroke="#4a2a12" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M195 185 Q226 185 226 210 Q226 234 195 234" stroke="#C8862A" stroke-width="1.5" fill="none" opacity="0.3"/>
+        <!-- Steam lines -->
+        <path d="M100 148 Q95 132 100 118 Q105 104 100 88" stroke="rgba(200,134,42,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M130 145 Q125 128 130 113 Q135 98 130 82" stroke="rgba(200,134,42,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M160 148 Q155 132 160 118 Q165 104 160 88" stroke="rgba(200,134,42,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="about-copy">
+    <div class="section-eyebrow">Our Story</div>
+    <h2 class="section-headline">A café that <em>feels like home</em></h2>
+    <p>Tucked into Nicholls Village Centre, LAA Cafe was born from a simple idea — that great coffee and good food should come with a smile. We're a local favourite, not a franchise.</p>
+    <p>From our perfectly pulled espresso to our legendary chips and fresh wraps, every item on our menu is made with care. Our owners and staff know your name, and your order.</p>
+    <div class="about-stats">
+      <div class="stat-item">
+        <div class="stat-num">4.7★</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">74+</div>
+        <div class="stat-label">Reviews</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">$1–20</div>
+        <div class="stat-label">Per Person</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <div class="section-eyebrow">What We Serve</div>
+    <h2 class="menu-headline">The <em>Menu</em></h2>
+    <p class="menu-sub">Crafted fresh, priced fairly. Something for every moment of your day.</p>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="menu-tab active" onclick="showMenu('coffee', this)">Coffee</button>
+    <button class="menu-tab" onclick="showMenu('food', this)">Food</button>
+    <button class="menu-tab" onclick="showMenu('drinks', this)">Drinks</button>
+    <button class="menu-tab" onclick="showMenu('snacks', this)">Snacks</button>
+  </div>
+
+  <div id="menu-coffee" class="menu-panel active">
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-tag">Espresso</div>
+        <div class="menu-card-name">Flat White</div>
+        <div class="menu-card-desc">Velvety microfoam over a double ristretto. Our most-ordered coffee.</div>
+        <div class="menu-card-price">$4.50</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-tag">Specialty</div>
+        <div class="menu-card-name">Caramel Latte</div>
+        <div class="menu-card-desc">House-made caramel swirled into a silky espresso latte. A crowd favourite.</div>
+        <div class="menu-card-price">$5.50</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-tag">Warm</div>
+        <div class="menu-card-name">Hot Chocolate</div>
+        <div class="menu-card-desc">Rich, creamy, and deeply chocolatey — the one people keep talking about.</div>
+        <div class="menu-card-price">$5.00</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-tag">Cold</div>
+        <div class="menu-card-name">Iced Latte</div>
+        <div class="menu-card-desc">Espresso over milk and ice. Simple. Satisfying. Perfect for Canberra summers.</div>
+        <div class="menu-card-price">$5.50</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-tag">Classic</div>
+        <div class="menu-card-name">Cappuccino</div>
+        <div class="menu-card-desc">Equal parts espresso, steamed milk, and thick froth. Dusted with cocoa.</div>
+        <div class="menu-card-price">$4.50</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-tag">Espresso</div>
+        <div class="menu-card-name">Long Black</div>
+        <div class="menu-card-desc">Hot water first, double espresso poured over. Bold and clean.</div>
+        <div class="menu-card-price">$4.00</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="menu-food" class="menu-panel">
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-tag">Breakfast</div>
+        <div class="menu-card-name">Eggs Benedict</div>
+        <div class="menu-card-desc">Poached eggs, house hollandaise, on a toasted English muffin. The classic done right.</div>
+        <div class="menu-card-price">$16.50</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-tag">All Day</div>
+        <div class="menu-card-name">Smashed Avo on Toast</div>
+        <div class="menu-card-desc">Fresh avo, cherry tomatoes, feta, chilli flakes on sourdough.</div>
+        <div class="menu-card-price">$15.00</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-tag">Fan Favourite</div>
+        <div class="menu-card-name">Bacon & Egg Roll</div>
+        <div class="menu-card-desc">Crispy streaky bacon, fresh egg, and your choice of sauce on a soft milk bun.</div>
+        <div class="menu-card-price">$9.50</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-tag">Light Bite</div>
+        <div class="menu-card-name">Chicken Caesar Salad</div>
+        <div class="menu-card-desc">Grilled chicken, cos lettuce, parmesan, croutons, and house caesar dressing.</div>
+        <div class="menu-card-price">$17.00</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-tag">Lunch</div>
+        <div class="menu-card-name">Toasted Croissant</div>
+        <div class="menu-card-desc">Buttery croissant with ham and cheese, pressed golden. Legendary, apparently.</div>
+        <div class="menu-card-price">$10.00</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-tag">Fresh</div>
+        <div class="menu-card-name">Vege Wrap</div>
+        <div class="menu-card-desc">Roast pumpkin, greens, hummus and feta in a warm tortilla wrap. Fresh and filling.</div>
+        <div class="menu-card-price">$14.50</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="menu-drinks" class="menu-panel">
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-tag">Cold</div>
+        <div class="menu-card-name">Fresh Juice</div>
+        <div class="menu-card-desc">Orange, apple, or mixed berry. Pressed fresh each morning.</div>
+        <div class="menu-card-price">$6.00</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-tag">Smoothie</div>
+        <div class="menu-card-name">Banana Honey Smoothie</div>
+        <div class="menu-card-desc">Ripe banana, honey, full cream milk and a touch of cinnamon.</div>
+        <div class="menu-card-price">$8.00</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-tag">Classic</div>
+        <div class="menu-card-name">Chai Latte</div>
+        <div class="menu-card-desc">Warm spiced chai with steamed milk. Soothing on a cold Canberra morning.</div>
+        <div class="menu-card-price">$5.00</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="menu-snacks" class="menu-panel">
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-tag">World Famous</div>
+        <div class="menu-card-name">House Chips</div>
+        <div class="menu-card-desc">"The best chips in the world." Crispy, golden, seasoned just right. People don't exaggerate.</div>
+        <div class="menu-card-price">$7.00</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-tag">Snack</div>
+        <div class="menu-card-name">Banh Mi</div>
+        <div class="menu-card-desc">Vietnamese-style roll with pickled veg, coriander, and your choice of filling.</div>
+        <div class="menu-card-price">$12.00</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-tag">Lunch</div>
+        <div class="menu-card-name">Fish & Chips</div>
+        <div class="menu-card-desc">Crispy battered fish with a generous side of our legendary chips and house tartare.</div>
+        <div class="menu-card-price">$18.00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section class="highlights" id="highlights">
+  <div class="highlights-header" style="max-width:1100px;margin:0 auto 56px;">
+    <div>
+      <div class="section-eyebrow">What People Love</div>
+      <h2 class="section-headline">Our <em>signatures</em></h2>
+    </div>
+    <a href="#visit" class="btn-ghost" style="color:var(--espresso);border-color:var(--mist);">Come Try For Yourself →</a>
+  </div>
+  <div class="highlights-grid" style="max-width:1100px;margin:0 auto;">
+    <div class="highlight-card">
+      <div class="highlight-img">
+        <svg width="200" height="160" viewBox="0 0 200 160" fill="none">
+          <!-- Stack of chips -->
+          <rect x="50" y="110" width="100" height="30" rx="4" fill="#4a2a12"/>
+          <rect x="56" y="104" width="88" height="14" rx="3" fill="#C8862A" opacity="0.9"/>
+          <rect x="54" y="92" width="92" height="14" rx="3" fill="#C8862A" opacity="0.75"/>
+          <rect x="58" y="80" width="84" height="14" rx="3" fill="#C8862A" opacity="0.65"/>
+          <rect x="62" y="68" width="76" height="14" rx="3" fill="#C8862A" opacity="0.55"/>
+          <circle cx="100" cy="55" r="18" fill="rgba(200,134,42,0.15)" stroke="rgba(200,134,42,0.3)" stroke-width="1"/>
+          <path d="M91 55 L98 62 L110 48" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="highlight-body">
+        <div class="highlight-tag">The Legend</div>
+        <div class="highlight-name">House Chips</div>
+        <p class="highlight-desc">More than one review has called them "the best chips in the world." Golden, seasoned, and gone in minutes. Dangerously good.</p>
+      </div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-img">
+        <svg width="200" height="160" viewBox="0 0 200 160" fill="none">
+          <!-- Simplified coffee cup -->
+          <ellipse cx="100" cy="130" rx="60" ry="10" fill="#3a200f"/>
+          <path d="M50 80 Q47 128 100 132 Q153 128 150 80 Z" fill="#3a200f"/>
+          <ellipse cx="100" cy="80" rx="50" ry="9" fill="#4a2a12"/>
+          <ellipse cx="100" cy="78" rx="44" ry="7" fill="#1C0F07"/>
+          <!-- Latte art -->
+          <path d="M83 77 Q87 70 95 75 Q100 78 105 74 Q113 68 117 75 Q121 82 100 90 Q79 82 83 77Z" fill="rgba(200,134,42,0.5)"/>
+          <path d="M150 95 Q172 95 172 115 Q172 132 150 132" stroke="#4a2a12" stroke-width="9" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="highlight-body">
+        <div class="highlight-tag">Morning Ritual</div>
+        <div class="highlight-name">Caramel Latte</div>
+        <p class="highlight-desc">Espresso, silky steamed milk, and house caramel. The drink that regulars order before they even sit down.</p>
+      </div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-img">
+        <svg width="200" height="160" viewBox="0 0 200 160" fill="none">
+          <!-- Croissant -->
+          <path d="M40 100 Q55 55 100 65 Q145 55 160 100 Q150 115 130 108 Q115 102 100 108 Q85 115 70 110 Q50 115 40 100Z" fill="#C8862A" opacity="0.85"/>
+          <path d="M50 102 Q65 65 100 72 Q135 65 150 102" stroke="#E6A84A" stroke-width="1.5" fill="none" opacity="0.5"/>
+          <path d="M55 108 Q68 78 100 84" stroke="rgba(253,250,246,0.2)" stroke-width="1" fill="none"/>
+          <path d="M145 108 Q132 78 100 84" stroke="rgba(253,250,246,0.2)" stroke-width="1" fill="none"/>
+        </svg>
+      </div>
+      <div class="highlight-body">
+        <div class="highlight-tag">Breakfast Icon</div>
+        <div class="highlight-name">Ham & Cheese Croissant</div>
+        <p class="highlight-desc">Buttery, golden, and pressed to perfection. One reviewer called it "the absolutely best toasted ham and cheese croissant."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-header">
+    <div class="section-eyebrow">Happy Customers</div>
+    <h2 class="section-headline" style="font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:800;color:var(--espresso);margin-bottom:12px;">Straight from <em style="font-style:italic;color:var(--amber);">the locals</em></h2>
+    <p style="font-size:1rem;color:#6b5543;max-width:480px;margin:0 auto;">Real words from real people who keep coming back.</p>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars"><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="review-quote">"Perfect coffee, tasty fresh vege wrap with roast pumpkin, and well priced menu. Can't fault it — this is my new regular."</p>
+      <div class="review-author">
+        <div class="review-avatar">S</div>
+        <div>
+          <div class="review-name">Sarah T.</div>
+          <div class="review-meta">Nicholls local · 2 months ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars"><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="review-quote">"The burgers and chips are amazing. Couldn't lie about the chips being the best in the world. Owner and staff are so friendly."</p>
+      <div class="review-author">
+        <div class="review-avatar">M</div>
+        <div>
+          <div class="review-name">M. W.</div>
+          <div class="review-meta">Gungahlin · 5 months ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars"><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="review-quote">"I had the absolutely best toasted ham and cheese croissant here. I usually come here and it has never disappointed. Hot choc is great too."</p>
+      <div class="review-author">
+        <div class="review-avatar">J</div>
+        <div>
+          <div class="review-name">Jack S.</div>
+          <div class="review-meta">Local Guide · 4 months ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rating-banner">
+    <div>
+      <div class="rating-big">4.7<span>★</span></div>
+      <div class="rating-label">Google rating · 74 reviews</div>
+    </div>
+    <div class="rating-bars">
+      <div class="bar-row">
+        <span class="bar-label">5</span>
+        <div class="bar-track"><div class="bar-fill" style="width:82%"></div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">4</span>
+        <div class="bar-track"><div class="bar-fill" style="width:12%"></div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">3</span>
+        <div class="bar-track"><div class="bar-fill" style="width:4%"></div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2</span>
+        <div class="bar-track"><div class="bar-fill" style="width:1%"></div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">1</span>
+        <div class="bar-track"><div class="bar-fill" style="width:1%"></div></div>
+      </div>
+    </div>
+    <p class="rating-cta-text">One of Nicholls' most-loved cafés. Come see what the fuss is about.</p>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="visit-inner">
+    <div class="visit-info">
+      <div class="section-eyebrow">Come See Us</div>
+      <h2 class="section-headline">Find us in <em>Nicholls</em></h2>
+
+      <div class="info-block">
+        <div class="info-label">Address</div>
+        <div class="info-value">28/64 Kelleway Ave, Nicholls ACT 2913<br><span style="color:var(--sage);font-size:0.9rem;">Ground Floor · Nicholls Village Centre</span></div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-label">Phone</div>
+        <div class="info-value"><a href="tel:0492361043">0492 361 043</a></div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-label">Opening Hours</div>
+        <div class="hours-grid">
+          <span class="hours-day">Monday</span><span>6:00 am – 3:00 pm</span>
+          <span class="hours-day">Tuesday</span><span>6:00 am – 3:00 pm</span>
+          <span class="hours-day">Wednesday</span><span>6:00 am – 3:00 pm</span>
+          <span class="hours-day">Thursday</span><span>6:00 am – 3:00 pm</span>
+          <span class="hours-day">Friday</span><span>6:00 am – 3:00 pm</span>
+          <span class="hours-day">Saturday</span><span>7:00 am – 2:00 pm</span>
+          <span class="hours-day">Sunday</span><span>7:00 am – 2:00 pm</span>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-label">Options</div>
+        <div class="info-value">Dine-in &nbsp;·&nbsp; Takeaway &nbsp;·&nbsp; Outdoor seating</div>
+      </div>
+
+      <a class="btn-primary" href="tel:0492361043" style="margin-top:8px;">📞 Call to Order</a>
+    </div>
+
+    <div class="visit-map">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3257.1!2d149.1149!3d-35.1869!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b164b7e71f7b2e9%3A0x3e3b2e4a5d2d2d1a!2s28%2F64%20Kelleway%20Ave%2C%20Nicholls%20ACT%202913!5e0!3m2!1sen!2sau!4v1690000000000"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="LAA Cafe Location">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">LAA<span>.</span></div>
+  <p class="footer-copy">© 2024 LAA Cafe · Nicholls Village Centre, Canberra</p>
+  <nav class="footer-links">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#visit">Visit</a>
+    <a href="tel:0492361043">0492 361 043</a>
+  </nav>
+</footer>
+
+<script>
+  // Sticky nav
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Menu tabs
+  function showMenu(category, btn) {
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('menu-' + category).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Subtle fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.menu-card, .highlight-card, .review-card, .stat-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(18px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
